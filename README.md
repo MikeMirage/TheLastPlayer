@@ -1,0 +1,23 @@
+# The Last Player
+
+[![The Last Player](portada.jpg)](https://mikemirage.github.io/TheLastPlayer/)
+
+**[Jugar en el navegador](https://mikemirage.github.io/TheLastPlayer/)** · [Diálogos y narraciones](https://mikemirage.github.io/TheLastPlayer/LEER.html) (contiene spoilers)
+
+París, 2030. La ciudad pierde la memoria. A ti solo te queda una partida guardada. Juega en primera persona desde tu PC.
+
+Abre el enlace en Chrome o Edge de escritorio con WebGL 2 y aceleración gráfica. Elige **Nueva partida** y **Empezar misión**. El progreso se guarda en el navegador. Esta edición pública contiene el juego compilado en castellano y los recursos necesarios para jugar.
+
+| Acción | Control |
+| --- | --- |
+| Moverse y mirar | WASD y ratón |
+| Saltar y agacharse | Espacio y C |
+| Disparo y ataque secundario | Botones izquierdo y derecho |
+| Pistola de reserva | 1 |
+| Cambiar de arma | Rueda, 1–9, 0, Tab + 1–6 |
+| Golpear y recargar | E y R |
+| Interactuar o usar el poder equipado | F |
+| Pista de Miga y plano | H y M |
+| Pausa y menú | P y Esc |
+
+El juego contiene violencia fantástica, sangre y destellos. En Opciones puedes ajustar el movimiento de la cámara. Los créditos y avisos de licencia están incluidos en el juego.
