@@ -20,6 +20,10 @@ Abre el enlace en Chrome o Edge de escritorio con WebGL 2 y aceleración gráfic
 | Pista de Miga y plano | H y M |
 | Pausa y menú | P y Esc |
 | Cheats | F8 |
+| Iluminación del nivel | Esc → Iluminación, o F9 |
+| Cámara libre | Esc → Cámara libre |
+
+En **Cámara libre**, el juego queda en pausa. Muévete con WASD, sube y baja con E y Q, acelera con Mayús y arrastra para girar. La rueda cambia el zoom. Pulsa H para ocultar los controles, R para recuperar el encuadre inicial y F9 para editar la iluminación. Esc vuelve a la pausa.
 
 **F8** permite probar todas las salas sin guardar, activar el modo dios, desbloquear las mecánicas o las armas, obtener munición infinita y evitar el sobrecalentamiento. Los interruptores son independientes. La campaña normal conserva el progreso y las pruebas de sala son temporales.
 
