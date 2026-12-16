@@ -19,5 +19,8 @@ Abre el enlace en Chrome o Edge de escritorio con WebGL 2 y aceleración gráfic
 | Interactuar o usar el poder equipado | F |
 | Pista de Miga y plano | H y M |
 | Pausa y menú | P y Esc |
+| Cheats | F8 |
+
+**F8** permite probar todas las salas sin guardar, activar el modo dios, desbloquear las mecánicas o las armas, obtener munición infinita y evitar el sobrecalentamiento. Los interruptores son independientes. La campaña normal conserva el progreso y las pruebas de sala son temporales.
 
 El juego contiene violencia fantástica, sangre y destellos. En Opciones puedes ajustar el movimiento de la cámara. Los créditos y avisos de licencia están incluidos en el juego.
