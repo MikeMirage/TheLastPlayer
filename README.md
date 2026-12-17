@@ -20,7 +20,7 @@ Abre el enlace en Chrome o Edge de escritorio con WebGL 2 y aceleración gráfic
 | Golpear y recargar | E y R |
 | Interactuar o usar el poder equipado | F |
 | Pista de Miga y plano | H y M |
-| Usar una recreativa, insertar una moneda y jugar | F, Intro, flechas, Espacio y X |
+| Usar una recreativa, insertar una ficha y jugar | F, Intro, flechas, Espacio y X |
 | Pausar la recreativa y salir | Esc, Esc |
 | Cambiar la tarjeta de memoria | I → Recreativas |
 | Pausa y menú | P y Esc |
@@ -31,7 +31,7 @@ Abre el enlace en Chrome o Edge de escritorio con WebGL 2 y aceleración gráfic
 
 Con **Espino del Edén**, a partir del 80 % de tensión la flecha empuja al enemigo y puede clavarlo en la pared. Mantén M2 hasta completar la tensión y suelta para crear una nube venenosa al impactar.
 
-Hay **40 recreativas secretas**, una en la segunda sala de cada misión. Al completar el objetivo, desaparecen los enemigos. La salida se ilumina en turquesa y la recreativa en ámbar. Entrar con F es gratis. Solo se paga al pulsar Intro, un crédito de oro por partida. Las fichas moradas se conservan. Si ganas, recoge la tarjeta con Intro. Solo se puede llevar una tarjeta activa.
+Hay **40 recreativas secretas**, una en la segunda sala de cada misión. Busca una máquina de tamaño real junto a la terminal o en uno de sus accesos. Al completar el objetivo, desaparecen los enemigos. La salida se ilumina en turquesa y la recreativa en ámbar. Entrar con F es gratis. Al pulsar Intro, una ficha lila con joystick sale del contador y entra en la ranura. Cada intento cuesta una ficha. El oro se conserva. Si ganas, recoge la tarjeta con Intro. Solo se puede llevar una tarjeta activa.
 
 En **Encuadre de armas** puedes modificar siete ajustes. El juego guarda un encuadre independiente para cada arma.
 
