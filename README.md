@@ -20,6 +20,9 @@ Abre el enlace en Chrome o Edge de escritorio con WebGL 2 y aceleración gráfic
 | Golpear y recargar | E y R |
 | Interactuar o usar el poder equipado | F |
 | Pista de Miga y plano | H y M |
+| Usar una recreativa, insertar una moneda y jugar | F, Intro, flechas, Espacio y X |
+| Pausar la recreativa y salir | Esc, Esc |
+| Cambiar la tarjeta de memoria | I → Recreativas |
 | Pausa y menú | P y Esc |
 | Cheats | F8 |
 | Iluminación con cámara libre | Esc → Iluminación, o F9 |
@@ -27,6 +30,8 @@ Abre el enlace en Chrome o Edge de escritorio con WebGL 2 y aceleración gráfic
 | Encuadre de armas | Esc → Encuadre de armas |
 
 Con **Espino del Edén**, a partir del 80 % de tensión la flecha empuja al enemigo y puede clavarlo en la pared. Mantén M2 hasta completar la tensión y suelta para crear una nube venenosa al impactar.
+
+Hay **40 recreativas secretas**, una en la segunda sala de cada misión. Puedes acercarte y mirar el juego con F antes de pagar una moneda. El combate se detiene mientras juegas. Si ganas, recoge la tarjeta con Intro. Solo se puede llevar una tarjeta activa.
 
 En **Encuadre de armas** puedes modificar siete ajustes. El juego guarda un encuadre independiente para cada arma.
 
