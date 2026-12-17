@@ -15,6 +15,8 @@ Abre el enlace en Chrome o Edge de escritorio con WebGL 2 y aceleración gráfic
 | Disparo y ataque secundario | Botones izquierdo y derecho |
 | Pistola de reserva | 1 |
 | Cambiar de arma | Rueda, 1–9, 0, Tab + 1–6 |
+| Espino del Edén | 4 · Mantén M1 para tensar y suelta para disparar |
+| Los Dientes de Saturno | Tab + 1 · M1 dispara y M2 activa la sierra |
 | Golpear y recargar | E y R |
 | Interactuar o usar el poder equipado | F |
 | Pista de Miga y plano | H y M |
@@ -22,6 +24,11 @@ Abre el enlace en Chrome o Edge de escritorio con WebGL 2 y aceleración gráfic
 | Cheats | F8 |
 | Iluminación con cámara libre | Esc → Iluminación, o F9 |
 | Cámara libre | Esc → Cámara libre |
+| Encuadre de armas | Esc → Encuadre de armas |
+
+Con **Espino del Edén**, a partir del 80 % de tensión la flecha empuja al enemigo y puede clavarlo en la pared. Mantén M2 hasta completar la tensión y suelta para crear una nube venenosa al impactar.
+
+En **Encuadre de armas** puedes modificar siete ajustes. El juego guarda un encuadre independiente para cada arma.
 
 En **Cámara libre**, el juego queda en pausa. Muévete con WASD, sube y baja con E y Q, acelera con Mayús y arrastra para girar. La rueda cambia el zoom. Pulsa H para ocultar los controles, R para recuperar el encuadre inicial y F9 para editar la iluminación. Esc vuelve a la pausa.
 
