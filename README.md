@@ -31,7 +31,7 @@ Abre el enlace en Chrome o Edge de escritorio con WebGL 2 y aceleración gráfic
 
 Con **Espino del Edén**, a partir del 80 % de tensión la flecha empuja al enemigo y puede clavarlo en la pared. Mantén M2 hasta completar la tensión y suelta para crear una nube venenosa al impactar.
 
-Hay **40 recreativas secretas**, una en la segunda sala de cada misión. Puedes acercarte y mirar el juego con F antes de pagar una moneda. El combate se detiene mientras juegas. Si ganas, recoge la tarjeta con Intro. Solo se puede llevar una tarjeta activa.
+Hay **40 recreativas secretas**, una en la segunda sala de cada misión. Al completar el objetivo, desaparecen los enemigos. La salida se ilumina en turquesa y la recreativa en ámbar. Entrar con F es gratis. Solo se paga al pulsar Intro, un crédito de oro por partida. Las fichas moradas se conservan. Si ganas, recoge la tarjeta con Intro. Solo se puede llevar una tarjeta activa.
 
 En **Encuadre de armas** puedes modificar siete ajustes. El juego guarda un encuadre independiente para cada arma.
 
