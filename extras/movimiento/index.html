@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Armas en movimiento · TheLastPlayer</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--fg:#f2f0e9;--sub:#a6afb8;--line:#32383d;--accent:#ff9167;--split:59%}
+body{background:#0c1014;color:var(--fg);font:16px/1.5 system-ui,sans-serif;max-width:2020px;margin:0 auto;padding:0 3vw 1.3em}
+button,a{font:inherit;color:inherit;cursor:pointer}
+a{text-underline-offset:4px;text-decoration-thickness:1px}
+button{border:0;border-radius:4px;background:transparent;padding:.62em .92em}
+button:hover,a:hover{color:var(--accent)}
+button:hover{background:#212832}
+button[aria-pressed=true]{color:#0c1014;background:var(--accent);font-weight:700}
+:focus-visible{outline:2px solid white;outline-offset:3px}
+header,footer,.wordmark,nav,.row,.links,.chapter{display:flex;gap:1em;align-items:center;flex-wrap:wrap}
+header,footer,.row{justify-content:space-between}
+header,footer{padding:1.12rem 0}
+header{border-bottom:1px solid var(--line)}
+footer{border-top:1px solid var(--line);color:var(--sub);font-size:.82em;gap:.7em}
+.wordmark{font-weight:900;font-size:1.16rem;letter-spacing:-.04em;text-decoration:none;gap:.6em}
+svg{width:1.55em;fill:var(--accent)}
+nav{font-size:.9rem;gap:.32em}
+nav button{font-weight:550}
+main{display:grid;grid-template-columns:minmax(224px,16vw) 1fr;gap:2.7vw;margin:clamp(1.5em,3.3vw,4em) 0 2em}
+aside{display:flex;flex-direction:column;align-items:start}
+small,.label,.chapter span,.state,output{font:600 .76rem/1.4 ui-monospace,monospace;letter-spacing:.075em;text-transform:uppercase}
+small,.chapter span,output{color:var(--accent)}
+h1{font-size:clamp(2.7rem,4.3vw,5rem);letter-spacing:-.06em;line-height:1.05;margin:.17em 0}
+h2{font-size:1.02rem;font-weight:540;margin:.4em 0 .52em}
+p{font-size:.95rem;color:var(--sub);margin:.38em 0 1.6em;line-height:1.57;max-width:34em}
+.chapter{border:1px solid #545b62;width:100%;justify-content:space-between;font-size:.9em;font-weight:600;margin-bottom:.8em}
+.chapter span{color:inherit}
+.links{margin-top:auto;gap:.6em 1em;font-size:.83em;color:var(--sub)}
+section{min-width:0}
+.row{gap:.3em 1em;margin-bottom:.88em}
+#states{gap:2px;font-size:clamp(.78rem,1.01vw,.92rem)}
+#states button{padding:.48em .73em}
+#zoom{font-size:.85rem;padding:.45em .7em;border:1px solid var(--line)}
+#stage,video{display:block;width:100%;aspect-ratio:16/9;background:black}
+#stage{position:relative;overflow:hidden;isolation:isolate;user-select:none}
+#stage img,#stage div,#stage input{position:absolute;inset:0;width:100%;height:100%}
+#stage img{transform-origin:var(--origin,85% 92%);pointer-events:none}
+#stage.zoom img{transform:scale(1.67)}
+#stage div{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#stage input{appearance:none;background:transparent;opacity:0;margin:0;cursor:ew-resize;touch-action:pan-y}
+#stage:focus-within{outline:2px solid var(--accent)}
+#stage i{position:absolute;left:var(--split);top:0;bottom:0;width:2px;background:white;box-shadow:0 0 3px #000;pointer-events:none}
+#stage i::before{content:"‹ ›";position:absolute;left:1px;top:50%;padding-bottom:.14em;transform:translate(-50%,-50%);background:white;color:#121212;width:2em;height:2em;border-radius:50%;display:grid;place-items:center;box-shadow:0 1px 12px #0006;font:700 1.25rem/1 system-ui}
+.label{position:absolute;top:1em;left:1em;background:#080b10df;color:#fff;border-radius:3px;padding:.45em .8em;pointer-events:none}
+.label.new{right:1em;left:auto;color:var(--accent)}
+.meta{margin:.9em 0 0;color:var(--sub);font-size:.8rem}
+.meta button{padding:.3em 0;text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+@media(max-width:1130px){
+main{display:flex;flex-direction:column;gap:1.2em}
+aside{display:grid;grid-template-columns:1fr auto;gap:.25em 1em;align-items:center}
+h1{grid-row:2}small,h2,p{grid-column:1}h2{grid-row:3;margin:.1em 0}p{grid-row:4;margin:0;max-width:52em}
+.chapter{grid-row:2;grid-column:2;margin:0}.links{grid-column:2;grid-row:4;margin:0}
+}
+@media(max-width:690px){
+body{padding:0 4vw 1em}main{margin:1.25em 0}header{gap:.66em}nav{width:100%;font-size:.82rem;justify-content:space-between}nav button{padding:.48em .52em}
+aside{display:flex;align-items:start}h1{font-size:2.42rem}p{font-size:.9rem}.chapter{width:auto;margin-top:.64em}.links{margin-top:.6em}
+#states{justify-content:start;gap:.2em}#states button{padding:.49em .6em}.label{font-size:.63rem;top:.55em}#stage i::before{font-size:1rem}.meta{gap:.55em}
+}
+</style>
+</head>
+<body>
+<header>
+<a class="wordmark" href="../index.html"><svg viewBox="0 0 38 32" aria-hidden="true"><path d="M2 6 16 0l14 6-14 7zm0 3 13 7v16L2 24zm16 7 12-6v7l-12 6zm0 10 6-3v5l-6 4zm13-4 6-3v6l-6 3z"/></svg>TheLastPlayer</a>
+<nav id="arms" aria-label="Reliquia"><button>Chispa</button><button aria-pressed="true">Coro</button><button>Aguja</button><button>Eclipse</button></nav>
+</header>
+<main>
+<aside>
+<small id="room"></small>
+<h1>Coro</h1>
+<h2></h2>
+<p id="detail"></p>
+<button id="play" class="chapter">▶ Ver en movimiento</button>
+<div class="links"><a href="../video/armas.mp4" download>Vídeo MP4 ↓</a><a href="../arsenal/">Conceptos ↗</a></div>
+</aside>
+<section aria-label="Comparativa del motor" id="photos">
+<div class="row">
+<nav id="states" aria-label="Postura"><button>En mano</button><button>Carrera</button><button>Apuntar</button><button>Carga</button><button>Recambio</button><button>Refrigeración</button></nav>
+<button id="zoom" aria-pressed="false">Ampliar</button>
+</div>
+<div id="stage">
+<img id="after" src="ahora/1-rest.webp" alt="Coro en mano, actual">
+<span class="label new">Ahora</span>
+<div><img id="before" src="antes/1-rest.webp" alt="Coro en mano, anterior"><span class="label">Antes</span></div>
+<i></i>
+<input id="bar" type="range" min="0" max="100" value="59" aria-label="Porcentaje de la imagen anterior" aria-describedby="help">
+</div>
+<div class="row meta"><span id="help">Arrastra la línea para comparar. Doble clic para centrar.</span>
+<div class="links"><a id="original" target="_blank" rel="noopener">Antes ↗</a><a id="current" target="_blank" rel="noopener">Ahora ↗</a></div></div>
+</section>
+<section id="clip" hidden aria-label="Demostración del motor">
+<video src="../video/armas.mp4" playsinline muted controls preload="none"></video>
+<div class="row meta"><span>Secuencia programada en el juego · Sin interfaz ni audio · 30 fps</span><button id="back">Volver a comparar</button></div>
+</section>
+</main>
+<footer><span>Capturas del motor · 1920 × 1080 · Circuito fantasma, sala 025</span><a href="../luz/">Luz y contraste ↗</a></footer>
+<script>
+const q=s=>document.querySelector(s), arms=[...document.querySelectorAll('#arms button')], states=[...document.querySelectorAll('#states button')]
+const modes=['rest','run','ads','charge','reload','vent']
+const items=[
+ ['París en llamas','Ametralladora rotativa','El volante de la recreativa gana velocidad con la ráfaga. Al cambiar la batería se levanta el lomo y giran los tambores del contador.','#ffbf56',0],
+ ['Crucero Nácar','Lanzamisiles triple','Cada módulo se retrae a su ritmo. Fíjate en las tres luces del hombro y en las láminas que se abren para soltar el calor.','#ff9167',6.8],
+ ['Laboratorio Lumen','Rifle de pulsos','Al correr cruza el pecho. En la ráfaga, los dos raíles alternan la luz y el quinto pulso recorre el prisma con más fuerza.','#75e9f6',13.6],
+ ['Pozo de las piezas','Lanzador de singularidades','Las máscaras se abren alrededor del núcleo. Cuando se agota, los brazos se separan para dejar paso a la nueva celda.','#ce9dff',20.4]
+]
+const player=q('video'), stage=q('#stage'),bar=q('#bar')
+let k=1,f=0
+function show(){
+ const [where,type,text,color]=items[k],arm=arms[k].textContent,mode=states[f].textContent
+ document.body.style.setProperty('--accent',color)
+ q('h1').textContent=arm
+ q('h2').textContent=type
+ q('#room').textContent='0'+(k+1)+' / '+where
+ q('#detail').textContent=text
+ arms.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===k)))
+ states.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===f)))
+ const img=k+'-'+modes[f]+'.webp'
+ q('#before').src=q('#original').href='antes/'+img
+ q('#after').src=q('#current').href='ahora/'+img
+ q('#before').alt=arm+' · '+mode+' · Antes'
+ q('#after').alt=arm+' · '+mode+' · Ahora'
+ stage.style.setProperty('--origin',f===2?'50% 100%':f===1?'70% 98%':f===4?'76% 94%':'84% 93%')
+ q('#play').textContent=q('#clip').hidden?'▶ Ver en movimiento':'← Volver a comparar'
+}
+function watch(){
+ q('#photos').hidden=true
+ q('#clip').hidden=false
+ player.currentTime=items[k][4]+.001
+ player.play().catch(()=>{})
+ show()
+}
+function compare(){
+ player.pause()
+ q('#clip').hidden=true
+ q('#photos').hidden=false
+ show()
+}
+arms.forEach((button,i)=>button.onclick=()=>{k=i;if(q('#clip').hidden)show();else watch()})
+states.forEach((button,i)=>button.onclick=()=>{f=i;show()})
+q('#play').onclick=()=>q('#clip').hidden?watch():compare()
+q('#back').onclick=compare
+player.ontimeupdate=()=>{
+ if(q('#clip').hidden)return
+ let next=0
+ while(next+1<items.length&&items[next+1][4]<=player.currentTime+.001)next++
+ if(next!==k){k=next;show()}
+}
+q('#zoom').onclick=()=>{
+ const zoom=stage.classList.toggle('zoom')
+ q('#zoom').setAttribute('aria-pressed',String(zoom))
+ q('#zoom').textContent=zoom?'Vista completa':'Ampliar'
+}
+bar.oninput=()=>stage.style.setProperty('--split',bar.value+'%')
+bar.ondblclick=()=>{bar.value='50';bar.oninput()}
+show()
+</script>
+</body>
+</html>

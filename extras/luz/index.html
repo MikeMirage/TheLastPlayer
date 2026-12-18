@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TheLastPlayer · Luz y contraste</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#edf3f6;--mid:#a1afb8;--mint:#78f5cf;--line:#283339}
+body{margin:0 auto;max-width:1850px;background:#0d1216;color:var(--ink);font:15px/1.45 system-ui,sans-serif;padding:0 4vw 3rem}
+header,.tools,.controls,footer,.brand,nav{display:flex;align-items:center;gap:1em;flex-wrap:wrap}
+header,footer{justify-content:space-between}
+header{padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.brand{gap:.7em;font-weight:900;font-style:italic;letter-spacing:-.04em;font-size:1.23em}
+.brand svg{width:1.42em}
+header>span,small,footer a,output{font:600 .79rem/1.3 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em}
+header>span,output{color:var(--mid)}
+main{display:grid;grid-template-columns:clamp(210px,16vw,288px) 1fr;gap:3vw;margin-top:1.65rem}
+h1{font-size:clamp(1.7rem,3.4vw,3.8rem);letter-spacing:-.047em;line-height:1;margin:.2em 0 .44em;font-weight:760}
+small,a{color:var(--mint)}
+button,select{border:1px solid var(--line);font:inherit;background:#141e24;color:inherit;padding:.49em .89em;border-radius:4px;cursor:pointer}
+button:hover{background:#203038}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+nav{gap:.15em;align-content:start}
+nav button{width:100%;background:transparent;text-align:left;border:0;display:flex;align-items:center;gap:1em;padding:.49em .6em;font-size:.95em}
+nav span{font:600 .8em ui-monospace,monospace;color:#97a9b1}
+nav button[aria-pressed=true]{background:#233837;color:var(--mint);box-shadow:inset 3px 0 currentColor}
+nav button[aria-pressed=true] span{color:inherit}
+aside select{display:none}
+article{min-width:0}
+.tools{gap:.42em;font-size:.89em;margin-bottom:.85em}
+.tools button[aria-pressed=true]{font-weight:680;background:var(--mint);border-color:var(--mint);color:#0d2022}
+#scene{--x:38%;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:16/9;background:#05090c;outline:1px solid #35434c}
+#scene img{display:block;position:absolute;width:100%;height:100%;inset:0;user-select:none}
+#before{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+#handle{pointer-events:none;position:absolute;left:var(--x);top:0;height:100%;width:2px;background:#fff;box-shadow:0 0 4px #0009}
+#handle:after{content:'‹  ›';position:absolute;top:50%;transform:translate(-48%,-50%);background:#fff;color:#0b1619;padding:.32em .56em;line-height:1;font-size:1.45em;letter-spacing:.1em;font-weight:bold;border-radius:99px;white-space:pre}
+#split{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#scene:focus-within{outline:2px solid var(--mint)}
+#scene.solo #before,#scene.solo #handle,#scene.solo #split{display:none}
+.controls{margin-top:1em;justify-content:space-between}
+.controls button{font-size:.86em;background:none}
+p{color:var(--mid);max-width:84ch;margin:1rem 0}
+footer{border-top:1px solid var(--line);margin-top:1.7rem;padding-top:1rem;color:var(--mid);font-size:.86em}
+footer p{margin:0}
+a{text-underline-offset:4px}
+@media(max-width:960px){main{display:block}nav{display:none}aside select{display:block;width:100%;margin-bottom:1.15rem}h1{font-size:2.25em}.tools{font-size:.8em}.controls{gap:.45em}output{width:100%;order:2}}
+</style>
+<header><div class="brand"><svg viewBox="0 0 25 24" fill="none" stroke="#78f5cf" stroke-width="1.7"><path d="m2 6 10-5 10 5-10 5zM2 6v11l10 5V11m0 11 4-2m6-14v6"/><path d="m19 16 4-2v5l-4 2z" fill="#78f5cf"/></svg>TheLastPlayer</div><span>Luz y contraste &nbsp; / &nbsp; 17 mundos</span></header>
+<main>
+<aside><nav aria-label="Mundos"></nav><select aria-label="Escoge un mundo"></select></aside>
+<article>
+<small id="tag"></small><h1></h1>
+<div class="tools" role="group" aria-label="Vista"></div>
+<div id="scene">
+<img id="after" alt=""><img id="before" alt="">
+<div id="handle"></div>
+<input id="split" type="range" min="0" max="100" value="38" aria-label="Porcentaje de luz original a la izquierda">
+</div>
+<div class="controls">
+<button id="back">← Anterior</button><output aria-live="polite"></output><button id="next">Siguiente →</button>
+</div>
+<p id="story"></p>
+</article>
+</main>
+<footer><p>Capturas del motor a 1600 × 900, sin HUD. La escena de París reúne enemigos, botín y reservas para probar su lectura. El corte compara solo la gradación, el perfil enemigo y la luz del objetivo. Las demás señales están en ambos lados.</p><a id="full" href="">Ver a tamaño completo ↗</a></footer>
+<script>
+const worlds=[[0,"París en llamas"],[4,"Islas flotantes"],[24,"Circuito fantasma"],[16,"Templo de las mareas"],[20,"Torneo de las pagodas"],[8,"Prisión andante"],[28,"Ciudad sumergida"],[48,"Catedral del silencio"],[32,"Pozo de las piezas"],[36,"Refinería nocturna"],[44,"Estación del Norte"],[56,"Anillo celeste"],[84,"Avenida de neón"],[68,"Fragua encadenada"],[112,"Jardín de los créditos"],[12,"Crucero Nácar"],[52,"Laboratorio Lumen"]]
+const notes=[
+ 'La flecha verde señala la palanca. A la izquierda, el recuerdo dorado, la cruz de vida y el escudo con rayo se distinguen por la silueta. Prueba también el golpe desde la izquierda y el estado de vida baja.',
+ 'El cielo pierde intensidad al fondo. Los peldaños y las paredes cercanas conservan sus reflejos para que se lea la ruta.',
+ 'El borde cálido revela la mandíbula y las placas de Auriga contra la tormenta. La abertura del tórax sigue siendo el punto más luminoso.',
+ 'La luz de las terrazas baja con la distancia. La entrada del templo conserva el tono cálido del sol.',
+ 'La saturación del rojo baja en las paredes y tejados para que destaquen los avisos de ataque.',
+ 'Busca la silueta del enemigo bajo las pasarelas. Las superficies metálicas pierden brillo al alejarse.',
+ 'Los tonos del fondo se acercan entre sí bajo el agua. El contorno cálido se distingue de los reflejos azules.',
+ 'El suelo mantiene los reflejos del rosetón. Las superficies lejanas pierden contraste para separar las figuras del fondo.',
+ 'La fila rota conserva los colores de las piezas y su núcleo violeta frente a la luz del pozo.',
+ 'El brillo del horno se concentra en el fondo y pierde saturación. Fíjate en los bordes de las criaturas.',
+ 'Las vías y los edificios lejanos pierden brillo. Los escalones próximos mantienen su relieve.',
+ 'El anillo y el paisaje enmarcan el espacio jugable. Las flechas turquesa señalan las superficies por las que puedes correr.',
+ 'Los anuncios quedan en segundo plano para separar el neón de las siluetas cercanas.',
+ 'El rojo de la fragua pierde intensidad en los planos lejanos para que se distingan mejor los ataques.',
+ 'En el cielo más claro, un filo oscuro junto al borde iluminado separa el mármol de la figura y la arquitectura.',
+ 'El Huésped recibe un contraluz cálido frente a la bóveda fría del crucero. Su núcleo continúa marcando el punto débil.',
+ 'Las paredes blancas y el cielo se atenúan con la distancia. En «Quinto pulso» se ve el reactor de Aguja durante el disparo.'
+]
+const copy=new Map(worlds.map(([id],n)=>[id,notes[n]]))
+worlds.sort((a,b)=>a[0]-b[0])
+const $=s=>document.querySelector(s),el=t=>document.createElement(t),pad=n=>String(n).padStart(2,'0')
+const split=$('#split'),scene=$('#scene'),tools=$('.tools'),list=$('nav'),select=$('select')
+let i=0
+function slide(){
+ scene.style.setProperty('--x',split.value+'%')
+ $('output').textContent='← Original '+split.value+'%  /  Ajuste '+(100-split.value)+'% →'
+}
+function show(k){
+ const [id,name]=worlds[i],pair=k==='pair',src=id+'-'+(pair?'new':k)+'.webp'
+ const buttons=Array.from(tools.children)
+ for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.key===k))
+ const label=buttons.find(b=>b.dataset.key===k).textContent
+ $('#after').src=src
+ $('#after').alt=name+' · '+(pair?'Luz ajustada':label)
+ $('#full').href=src
+ $('#before').src=id+'-old.webp'
+ $('#before').alt=name+' · Luz original'
+ scene.classList.toggle('solo',!pair)
+ if(pair)slide()
+ else $('output').textContent=label
+}
+function pick(n){
+ i=(n+worlds.length)%worlds.length
+ select.value=String(i)
+ const [id,name]=worlds[i]
+ Array.from(list.children).forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)))
+ $('#tag').textContent='Mundo '+pad(i+1)+' / 17   ·   Sala '+String(id+1).padStart(3,'0')
+ $('h1').textContent=name
+ $('#story').textContent=copy.get(id)
+ tools.replaceChildren()
+ const modes=[['pair','Desliza para comparar'],['old','Luz original'],['new','Luz ajustada']]
+ if(id===0)modes.push(['hit','Impacto'],['low','Vida baja'])
+ if(id===52)modes.push(['pulse','Quinto pulso'])
+ for(const [k,label] of modes){
+   const b=el('button');b.dataset.key=k;b.textContent=label;b.onclick=()=>show(k);tools.append(b)
+ }
+ show('pair')
+}
+worlds.forEach(([,name],j)=>{
+ const b=el('button'),no=el('span'),o=el('option')
+ no.textContent=pad(j+1);b.append(no,name);b.onclick=()=>pick(j);list.append(b)
+ o.value=String(j);o.textContent=pad(j+1)+'   '+name;select.append(o)
+})
+select.onchange=()=>pick(Number(select.value))
+split.oninput=slide
+$('#next').onclick=()=>pick(i+1)
+$('#back').onclick=()=>pick(i-1)
+pick(0)
+</script>
+</html>

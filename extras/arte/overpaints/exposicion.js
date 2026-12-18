@@ -126,7 +126,7 @@ for(const [i,w] of worlds.entries()){
  frames.push(thumb);reel.append(thumb)
 }
 const isSpecial=()=>current===-1
-const views=()=>isSpecial()?(Object.hasOwn(parisViews,mode)?parisViews:special):active().draftWeb?{...modes,estudio:'Estudio'}:modes
+const views=()=>isSpecial()?(Object.hasOwn(parisViews,mode)?parisViews:special):active().hasStudy?{...modes,estudio:'Estudio'}:modes
 const active=()=>worlds[isSpecial()?0:current]
 const term=(label,value)=>value?`<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`:''
 function link(href,text,external=false){

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Después del último jugador · TheLastPlayer</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f6efda;--ochre:#eac082;--edge:#b18a5952;--muted:#b0b9b6}
+body{margin:0;background:#0d1618;color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+button,a{cursor:pointer;color:inherit;background:transparent;border:0;text-decoration:none;padding:0;font:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ochre);outline-offset:5px}
+main,footer,header{width:min(92vw,1900px);margin:auto}
+header{padding:1.6rem 0 1.3rem;display:flex;align-items:center;gap:1.2rem}
+header:before{content:'';width:11px;height:11px;transform:rotate(45deg);outline:1px solid var(--ochre);outline-offset:4px;background:var(--ochre);margin-left:7px}
+header b,small,.num,footer,.type,dialog a{color:var(--ochre);text-transform:uppercase;letter-spacing:.18em;font:600 11px/1.5 system-ui,sans-serif}
+header i{flex:1;border-top:1px solid var(--edge)}
+.intro{display:flex;gap:4vw;justify-content:space-between;align-items:end;margin:1.7rem 0 2.25rem}
+h1,h2{font:400 clamp(2.6rem,4.8vw,6rem)/1.04 Georgia,serif;margin:0;letter-spacing:-.045em}
+h1 em{color:var(--ochre)}
+.intro p{margin:0;max-width:27rem;flex:0 1 32%;font-size:clamp(.82rem,1.08vw,1.04rem);color:var(--muted)}
+section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.1rem 1.55vw}
+section button{text-align:left;display:grid;align-content:start;gap:.85rem}
+img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+.thumb{position:relative;overflow:hidden;border:1px solid var(--edge)}
+.thumb img{transition:transform .6s ease}
+section button:hover img{transform:scale(1.045)}
+section button:hover .title{color:var(--ochre)}
+.num{font:italic 1.75rem/1.05 Georgia,serif;padding-right:.74rem;margin-right:.75rem;border-right:1px solid var(--edge);letter-spacing:-.045em}
+.caption{display:flex;align-items:center}
+.title{font:normal clamp(18px,1.5vw,30px)/1.13 Georgia,serif;letter-spacing:-.015em;transition:color .2s}
+.type{display:block;font-size:10px;letter-spacing:.15em;color:var(--muted);margin-bottom:.29rem}
+section button:last-child{grid-column:1/-1;grid-template-columns:2fr 1fr;align-items:center}section button:last-child .caption{padding-left:2vw}section button:last-child .title{font-size:clamp(24px,2.6vw,46px)}
+footer{margin:3rem auto;padding:1.4rem 0;border-top:1px solid var(--edge);color:var(--muted)}
+dialog{background:#071012;border:0;width:100vw;max-width:none;max-height:100dvh;height:100dvh;padding:0;color:var(--ink);margin:0;overflow:auto}
+dialog[open]{display:grid;align-content:center;justify-items:center}
+body:has(dialog[open]){overflow:hidden}
+.plate{width:min(92vw,calc((100dvh - 160px)*16/9));min-width:min(91vw,630px);margin:auto}
+.plate img{border:1px solid var(--edge)}
+.toolbar{display:flex;align-items:center;justify-content:space-between;height:52px;gap:1.1rem}
+.toolbar button{font-size:1.4rem;line-height:1;padding:.3rem .4rem}
+.toolbar button:hover,dialog a:hover{color:white}
+#count{margin-right:auto}
+.details{margin:1.2rem 0;display:flex;justify-content:space-between;align-items:center;gap:1.2rem}
+.details h2{font-size:clamp(24px,2.3vw,44px);letter-spacing:-.025em}
+.details p{font-size:.95rem;color:var(--muted);max-width:32rem;margin:.3rem 0}
+#links{display:flex;gap:1.2rem;text-align:right;flex-shrink:0}
+#links a{padding:.5rem 0;text-decoration:underline;text-underline-offset:.5em;white-space:nowrap}
+@media(max-width:960px){section{grid-template-columns:repeat(2,1fr);gap:1.55rem 2vw}.intro,.details{display:block}.intro p{margin-top:.85rem;max-width:40rem}.plate{width:94vw}}
+@media(max-width:575px){section{grid-template-columns:1fr}section button:last-child{grid-template-columns:1fr}header{gap:.72rem}header b,small,footer,dialog a{font-size:9px}.intro{margin:.65rem 0 1.8rem}.title{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<header><b>TheLastPlayer</b><i></i><small>Arte de entornos &nbsp; / &nbsp; 16 láminas</small></header>
+<main>
+<div class="intro"><h1>Después del <em>último jugador</em></h1><p>Las máquinas siguen encendidas. La vegetación se ha abierto paso entre las ruinas de quince mundos y una nave a la deriva. Sigue la ficha dorada para volver a casa.</p></div>
+<section aria-label="Dimensiones"></section>
+</main>
+<footer>TheLastPlayer &nbsp; ◆ &nbsp; Exploración visual &nbsp; / &nbsp; Magnific · Nano Banana 3 &nbsp; / &nbsp; 2720 × 1530</footer>
+<dialog aria-labelledby="heading">
+<div class="plate">
+<div class="toolbar"><small id="count"></small><button id="prev" aria-label="Anterior">←</button><button id="next" aria-label="Siguiente">→</button><button id="close" aria-label="Cerrar">×</button></div>
+<img id="original" alt="">
+<div class="details"><div><h2 id="heading"></h2><p id="way"></p></div><div id="links"><a id="dl" download>WebP ↓</a><a href="../">Extras ↗</a></div></div>
+</div></dialog>
+<script>
+const worlds=[{"name":"La última partida","theme":"Salón recreativo","route":"Sube por la escalera torcida y cruza el balcón sobre las máquinas hundidas.","src":"1.webp"},{"name":"La presa de los cien metros","theme":"Plataformas de 8 bits","route":"Sal de una tubería, encadena tres saltos y usa la bandera como referencia en la niebla.","src":"2.webp"},{"name":"La curva del sol","theme":"Carreras arcade","route":"Corre por el peralte y usa el gancho para cruzar el tramo que falta.","src":"3.webp"},{"name":"El santuario de las mareas","theme":"Aventura de mazmorras","route":"Cambia el nivel del agua para abrir un atajo bajo la rueda.","src":"4.webp"},{"name":"El último asalto","theme":"Lucha en 2D","route":"Atraviesa el antiguo ring o desciende al pasadizo que lo cruza por debajo.","src":"5.webp"},{"name":"Nivel de contención","theme":"FPS de ciencia ficción","route":"Usa los imanes en suspensión como peldaños hasta el vagón.","src":"6.webp"},{"name":"El pulmón del abismo","theme":"Terror submarino","route":"Salta de palco en palco sobre el agua para llegar al batiscafo.","src":"7.webp"},{"name":"La catedral del reinicio","theme":"Rol de fantasía oscura","route":"Toma la cornisa exterior del campanario caído y entra por el rosetón.","src":"8.webp"},{"name":"La sala de las mil piezas","theme":"Puzle de bloques","route":"Desciende por los huecos de las piezas y atraviesa la fila vacía antes de que se cierre.","src":"9.webp"},{"name":"El jardín de los colosos","theme":"Estrategia en tiempo real","route":"Trepa por la pata de la cosechadora para saltar entre las tolvas sin tocar el pantano.","src":"10.webp"},{"name":"La estación de las luciérnagas","theme":"JRPG de los 90","route":"Avanza sobre el tren y salta a los postes que bordean el abismo.","src":"11.webp"},{"name":"El hemisferio roto","theme":"Ópera espacial","route":"Alcanza la brecha atravesando el río en ingravidez y aterriza en la cara opuesta.","src":"12.webp"},{"name":"Sin señal en la avenida","theme":"Mundo abierto urbano","route":"Avanza entre las raíces o sube por las terrazas hasta cruzar el edificio inclinado.","src":"13.webp"},{"name":"El molino de ceniza","theme":"Acción infernal","route":"Entra en el hueco de la rueda y escala por sus dientes hasta la cadena superior.","src":"14.webp"},{"name":"Donde duermen las partidas","theme":"El final de los créditos","route":"Sigue la senda entre los cartuchos y devuelve la ficha a la primera máquina.","src":"15.webp"},{"name":"La última órbita","theme":"Ópera espacial · Interior","route":"Recupera las cuatro balizas de gravedad y atraviesa los aros hasta la esclusa de proa.","src":"16.webp"}]
+const find=s=>document.querySelector(s),num=i=>String(i+1).padStart(2,'0'),dialog=find('dialog')
+let active=0,opener
+worlds.forEach(({name,theme,src},i)=>{
+ const b=document.createElement('button')
+ b.innerHTML='<span class="thumb"><img alt="" loading="lazy" src="'+src+'"></span><span class="caption"><span class="num">'+num(i)+'</span><span class="title"><span class="type">'+theme+'</span>'+name+'</span></span>'
+ b.onclick=()=>{opener=b;location.hash=num(i)}
+ find('section').append(b)
+})
+function update(){
+ const i=Number(location.hash.slice(1))-1
+ if(!worlds[i]){dialog.close();return}
+ const w=worlds[active=i]
+ find('#original').src=w.src;find('#original').alt=w.name
+ find('#heading').textContent=w.name;find('#way').textContent=w.route
+ find('#dl').href=w.src;find('#dl').download=num(i)+'-'+w.name+'.webp'
+ find('#count').textContent=num(i)+' / 16   ·   '+w.theme
+ if(!dialog.open)dialog.showModal()
+}
+function step(n){location.replace('#'+num((active+worlds.length+n)%worlds.length))}
+find('#next').onclick=()=>step(1);find('#prev').onclick=()=>step(-1)
+find('#close').onclick=()=>dialog.close()
+dialog.onclose=()=>{if(location.hash)history.replaceState(null,'',location.pathname);opener?.focus({preventScroll:true})}
+dialog.onkeydown=e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)}
+window.onhashchange=update;update()
+</script></html>

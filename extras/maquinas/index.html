@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Recreativas de Aurelia</title>
+<style>
+@font-face{font-family:Barlow;font-weight:800;src:url(../barlow.woff2) format("woff2");font-display:swap}
+:root{
+ --tinta:#090a0c;--papel:#faf4e5;--gris:#acaeb5;--borde:#313337;--acento:#65f7dd;
+ --titulo:Barlow,Impact,"Arial Narrow",sans-serif;--ficha:ui-monospace,Menlo,monospace
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--tinta);color:var(--papel);font:15px/1.4 system-ui,sans-serif}
+main{width:min(94%,max(1100px,158svh),2160px);margin:0 auto;padding-bottom:24px}
+h1,p,figure{margin:0}
+button,a{color:inherit;cursor:pointer;border:0;background:none;font:inherit;padding:0;text-decoration:none}
+button:disabled{cursor:default}
+button,a,img,svg{display:block}
+a:focus-visible,button:focus-visible{outline:3px solid var(--papel);outline-offset:3px;position:relative;z-index:2}
+button:hover:not(:disabled),a:hover{color:var(--acento)}
+button,a{touch-action:manipulation}
+svg{height:1.35em;width:1.35em;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.linea,header,.cabecera,.cambios,figcaption,.modo,.fuente,.barra,.barra div,footer,footer span,.enlace{
+ display:flex;align-items:center;gap:10px
+}
+header,.cabecera,figcaption,.barra,footer{justify-content:space-between}
+header{padding:clamp(12px,2vh,24px) 0;border-bottom:1px solid var(--borde)}
+.marca{font:800 26px/1 var(--titulo);text-transform:uppercase;gap:13px}
+.marca svg{stroke:none;fill:var(--acento);height:33px;width:33px}
+.marca i{height:19px;width:1px;background:var(--borde);transform:skew(-18deg)}
+.rotulo{font:600 12px/1.2 var(--ficha);letter-spacing:.12em;text-transform:uppercase}
+.marca small{color:var(--gris);letter-spacing:.18em}
+.cambios{gap:6px}
+.contador{margin-right:12px;font:600 13px var(--ficha);color:var(--gris)}
+.contador b{color:var(--acento)}
+.flecha,.cerrar{min-height:38px;min-width:44px;display:grid;place-items:center;border:1px solid var(--borde)}
+.flecha:hover,.cerrar:hover{border-color:var(--acento)}
+.cabecera{padding:clamp(15px,2.6vh,38px) 0;gap:18px}
+#genero{display:flex;align-items:center;gap:9px;color:var(--acento);font-size:11px}
+#genero::before{content:"";width:25px;height:9px;transform:skew(-22deg);background:repeating-linear-gradient(90deg,currentColor 0 4px,transparent 4px 7px)}
+h1{font:800 clamp(42px,min(5.9vw,8vh),115px)/1 var(--titulo);text-transform:uppercase;letter-spacing:-.015em;margin-top:.1em}
+.modo{border:1px solid var(--borde);gap:2px;padding:4px;align-self:flex-end}
+.modo button,.barra button,.barra a{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:650;min-height:38px;padding:0 16px}
+.modo button[aria-pressed=true]{background:var(--acento);color:var(--tinta)}
+.escena{display:grid;grid-template-columns:minmax(0,1fr) clamp(246px,22%,380px);gap:clamp(20px,2vw,40px)}
+.imagenes{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.lamina{display:grid;place-items:center;width:100%;aspect-ratio:16/9;position:relative;background:#030405;cursor:zoom-in}
+.lamina img{position:absolute;inset:0;object-fit:contain;width:100%;height:100%}
+.lamina::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px #ffffff16}
+.lamina:hover::after{box-shadow:inset 0 0 0 1px var(--acento)}
+.espera{color:var(--gris);font:13px var(--ficha)}
+figcaption{min-height:52px;color:var(--gris);gap:8px}
+figcaption .rotulo{font-size:11px}
+.enlace{gap:7px;font:12px var(--ficha);min-height:42px}
+.enlace span{color:var(--papel)}
+.fuente{gap:1px}
+.fuente::before{content:"Motor";font:600 11px var(--ficha);text-transform:uppercase;letter-spacing:.1em;margin-right:10px}
+.fuente button{padding:7px 9px;min-height:34px;font-size:13px;font-weight:650;border-bottom:2px solid transparent}
+.fuente button[aria-pressed=true]{border-color:var(--acento);color:var(--papel)}
+#selector{display:grid;grid-template-rows:repeat(6,1fr);gap:5px}
+.pieza{--color:var(--papel);position:relative;text-align:left;display:flex;align-items:center;gap:13px;
+ min-width:0;border-bottom:1px solid var(--borde)}
+.pieza img{width:40%;aspect-ratio:1.78;object-fit:cover;transition:opacity .15s;opacity:.78}
+.pieza b{display:block;color:var(--color);font:650 12px/1.4 var(--ficha);margin-bottom:5px;letter-spacing:.08em}
+.pieza span{font:800 clamp(18px,1.45vw,26px)/1.04 var(--titulo);max-width:100%}
+.pieza:hover img,.pieza[aria-pressed=true] img{opacity:1}
+.pieza:hover:not(:disabled){color:var(--color)}
+.pieza[aria-pressed=true]{background:color-mix(in srgb,var(--color) 8%,var(--tinta));border-color:var(--color);color:var(--color)}
+.pieza[aria-pressed=true]::before{content:"";position:absolute;top:0;left:0;width:3px;height:100%;background:var(--color)}
+footer{margin-top:14px;padding-top:18px;border-top:1px solid var(--borde);color:var(--gris);font:12px/1.6 var(--ficha);flex-wrap:wrap}
+footer span{gap:5px}
+kbd{font:600 12px var(--ficha);padding:4px 6px;color:var(--papel);border:1px solid #414348}
+.doble .escena{grid-template-columns:minmax(0,1fr);gap:16px}
+.doble .imagenes{grid-template-columns:repeat(2,minmax(0,1fr))}
+.doble #selector{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:1fr;gap:14px}
+.doble .pieza{display:block;padding:0 0 9px}
+.doble .pieza img{width:100%;aspect-ratio:2.15;margin-bottom:10px}
+.doble .pieza span{display:flex;align-items:baseline;gap:8px;font-size:clamp(16px,1.4vw,27px)}
+.doble .pieza b{margin:0;font-size:11px}
+.doble .pieza[aria-pressed=true]{background:none}
+.doble .pieza[aria-pressed=true]::before{width:100%;height:3px}
+dialog{border:0;margin:0;max-width:none;max-height:none;width:100%;height:100%;padding:0;color:var(--papel);background:#040507}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+html:has(dialog[open]){overflow:hidden}
+.barra{padding:10px 16px;background:var(--tinta);border-bottom:1px solid var(--borde)}
+#pie{font:800 22px/1.1 var(--titulo)}
+.barra button,.barra a{padding:0 8px;font:600 13px var(--ficha)}
+.visor{overflow:auto;display:grid;overscroll-behavior:contain}
+#foto{padding:0;margin:auto;cursor:zoom-in;width:100%;height:100%;position:relative}
+#foto img{object-fit:contain;position:absolute;inset:0;width:100%;height:100%}
+#foto.real{cursor:zoom-out;width:max-content;height:max-content}
+#foto.real img{width:auto;height:auto;position:static;max-width:none;max-height:none}
+@media(min-width:1001px) and (max-height:900px){
+ main{width:min(94%,max(1030px,155svh));padding-bottom:8px}
+ header{padding:clamp(8px,calc(3vh - 14px),14px) 0}
+ .cabecera{padding:clamp(11px,calc(5vh - 25px),20px) 0}
+ figcaption{min-height:44px}
+ footer{margin-top:6px;padding-top:9px}
+}
+@media(max-width:1000px){
+ .escena{grid-template-columns:minmax(0,1fr);gap:10px}
+ #selector,.doble #selector{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,1fr);gap:8px 14px}
+ #selector .pieza{display:flex;gap:9px;padding:8px 0}
+ #selector .pieza img{width:42%;aspect-ratio:1.78;margin:0}
+ #selector .pieza span{display:block;font-size:19px}
+ #selector .pieza b{margin-bottom:3px}
+ #selector .pieza[aria-pressed=true]::before{width:3px;height:100%}
+ .modo button{padding:0 10px;font-size:13px}
+ .enlace .medida{display:none}
+ footer{display:none}
+ .cabecera{padding:18px 0}
+}
+@media(max-width:760px){
+ main{width:93%}
+ .doble .imagenes{grid-template-columns:minmax(0,1fr);gap:6px}
+ .cabecera{flex-direction:column;align-items:stretch;gap:14px;padding-bottom:12px}
+ .modo{align-self:stretch}
+ .modo button{flex:1;min-height:39px}
+ .marca{font-size:21px;gap:9px}
+ .marca small{font-size:10px}
+ .marca svg{width:25px;height:25px}
+ .contador{margin-right:4px;font-size:11px}
+ #selector,.doble #selector{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+ #selector .pieza{min-height:66px}
+ #selector .pieza span{font-size:17px}
+ .barra{flex-wrap:wrap;padding:8px}
+ .barra div{width:100%;justify-content:space-between;gap:2px}
+ .barra button,.barra a{font-size:12px}
+ #pie{font-size:17px}
+ .enlace{font-size:11px}
+}
+@media(max-width:490px){
+ .contador,.modo svg,.fuente::before{display:none}
+ h1{font-size:10.75vw}
+ #premio{font-size:10px;letter-spacing:.07em}
+ .modo button{padding:0 6px}
+ .cambios .flecha{min-width:38px}
+ .pieza b{font-size:10px}
+ .marca small{letter-spacing:.1em}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.fuente{gap:1px;flex-wrap:wrap}
+#motor figcaption{flex-wrap:wrap}
+.origen{display:flex;align-items:center;gap:.6em 1.35em;flex-wrap:wrap;padding:14px 0 8px;color:var(--gris);font-size:13px}
+.origen a{color:var(--acento);border-bottom:1px solid currentColor}
+.origen a:hover{color:var(--papel)}
+.origen span{flex:1 1 290px}
+@media(max-width:700px){.fuente button{font-size:12px;padding:6px}.origen{font-size:12px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
+ <symbol id="anterior" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+ <symbol id="siguiente" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+ <symbol id="abrir" viewBox="0 0 24 24"><path d="M13 4h7v7m0-7L9 15M8 5H4v15h15v-4"/></symbol>
+</svg>
+<main>
+<header>
+ <div class="linea marca">
+   <svg viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M7 1h8v2h2v8h-2v2h-2v6h10v-3h5v3h2v2h2v8H0v-8h2v-2h7v-6H7v-2H5V3h2Zm1 3v4h2V6h3V4Zm-5 19v3h26v-3Z"/></svg>
+   Aurelia <i></i><small class="rotulo">Recreativas</small>
+ </div>
+ <div class="cambios">
+   <span class="contador"><b id="numero">01</b> / 06</span>
+   <button class="flecha" data-paso="-1" aria-label="Ficha anterior" aria-keyshortcuts="ArrowLeft"><svg aria-hidden="true"><use href="#anterior"/></svg></button>
+   <button class="flecha" data-paso="1" aria-label="Ficha siguiente" aria-keyshortcuts="ArrowRight"><svg aria-hidden="true"><use href="#siguiente"/></svg></button>
+ </div>
+</header>
+<section class="cabecera">
+ <div aria-live="polite" aria-atomic="true">
+   <p class="rotulo" id="genero"></p>
+   <h1></h1>
+ </div>
+ <div class="modo" role="group" aria-label="Modo de visualización">
+   <button data-modo="concepto" aria-keyshortcuts="C"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="m2 16 6-6 5 5 3-3 6 6"/><circle cx="16" cy="8" r="1"/></svg>Concepto</button>
+   <button data-modo="comparar" aria-keyshortcuts="V"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h7v14H2zM15 5h7v14h-7zM12 2v20"/></svg>Comparar</button>
+   <button data-modo="motor" aria-keyshortcuts="M"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8m-4 0v-3"/></svg>Motor</button>
+ </div>
+</section>
+<div class="escena">
+ <div class="imagenes">
+   <figure id="concepto">
+     <button class="lamina" aria-label="Ampliar el concepto"><img alt=""><span class="espera"></span></button>
+     <figcaption>
+       <span class="rotulo">Arte conceptual</span>
+       <a class="enlace" target="_blank" rel="noopener"><small class="medida"></small><span>Abrir original</span><svg aria-hidden="true"><use href="#abrir"/></svg></a>
+     </figcaption>
+   </figure>
+   <figure id="motor">
+     <button class="lamina" aria-label="Ampliar la captura del motor"><img alt=""><span class="espera"></span></button>
+     <figcaption>
+       <div class="fuente" role="group" aria-label="Captura del motor">
+         <button data-juego="0">Máquina</button><button data-juego="2">Apagada</button><button data-juego="3">Mandos</button><button data-juego="5">Saldo</button><button data-juego="6">Vuelo</button><button data-juego="4">Ficha</button><button data-juego="7">Onda</button><button data-juego="1">Partida</button>
+       </div>
+       <span class="rotulo" id="premio">Recogida de la tarjeta</span>
+       <a class="enlace" target="_blank" rel="noopener"><small class="medida"></small><span>Abrir original</span><svg aria-hidden="true"><use href="#abrir"/></svg></a>
+     </figcaption>
+   </figure>
+ </div>
+ <nav id="selector" aria-label="Elegir ficha"></nav>
+</div>
+<div class="origen">
+ <span id="nota">Los bocetos conservan sus títulos provisionales.</span>
+ <a target="_blank" rel="noopener" id="real"></a>
+ <a target="_blank" rel="noopener" id="estudio">Estudio inicial</a>
+ <a target="_blank" rel="noopener" id="final">Abrir concepto</a>
+ <a target="_blank" rel="noopener" id="video" href="../video/recreativas.mp4">Ver el vídeo</a>
+</div>
+<footer>
+ <span><kbd>1</kbd> – <kbd>6</kbd> Elegir ficha</span>
+ <span><kbd>←</kbd><kbd>→</kbd> Recorrer</span>
+ <span><kbd>C</kbd> Concepto</span><span><kbd>V</kbd> Comparar</span><span><kbd>M</kbd> Motor</span>
+ <span><kbd>J</kbd> Máquina o partida</span>
+</footer>
+</main>
+<dialog aria-labelledby="pie">
+ <div class="barra">
+   <p id="pie" aria-live="polite"></p>
+   <div>
+     <button id="escala" aria-pressed="false">100 %</button>
+     <a id="original" target="_blank" rel="noopener">Abrir original<svg aria-hidden="true"><use href="#abrir"/></svg></a>
+     <button class="cerrar" aria-label="Cerrar ampliación" aria-keyshortcuts="Escape">Cerrar<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+   </div>
+ </div>
+ <div class="visor"><button id="foto" aria-label="Cambiar el tamaño de la imagen"><img alt=""></button></div>
+</dialog>
+<script>
+const fichas=[
+ ['Arkanoir','Rompeladrillos','#65f7dd'],
+ ['OutRush','Carreras','#ff7753'],
+ ['Tetrisk','Puzle','#ffbd4d'],
+ ['Doomed ’93','Acción','#ff626a'],
+ ['Credit Fighter II','Combate','#ee84ff'],
+ ['Tarjeta de memoria','Recompensa','#ffe095']
+]
+const buscar=selector=>document.querySelector(selector)
+const numero=n=>String(n+1).padStart(2,'0')
+const selector=buscar('#selector'),dialogo=buscar('dialog'),foto=buscar('#foto'),visor=buscar('.visor')
+
+
+const referencias=["https://www.rrauction.com/auctions/lot-detail/349009306984270-atari-tempest-arcade-video-game-1981/","https://bz504178zb.blog.fc2.com/?no=344","https://www.hard--candy.com/wiki/candy/Egret_II","https://gamesdb.launchbox-app.com/games/images/132080-time-crisis","https://forums.arcade-museum.com/media/x-men-vs-street-fighter-krc-kit-ready-cabinet-2-player-panel-side-3-jpg.18502/"]
+const hardware=['Tempest · dial y botones','Out Run · cabina de conducción','Egret II · palanca de bola','Time Crisis · pistola y pedal','Panel de lucha · dos puestos']
+const variantes=['','-juego','-apagada','-mandos','-moneda','-saldo','-vuelo','-onda']
+const subtitulos=['Máquina en el nivel','Partida','Antes de completar el objetivo','Panel de control','Ficha lila','Saldo de fichas','Vuelo desde el contador','Onda en el CRT']
+let indice=0,modo='motor',juego=0,ampliada
+const vistas=['concepto','motor']
+const ruta=tipo=>tipo==='concepto'?'Concepts/'+numero(indice)+'.webp':
+ 'Motor/'+numero(indice)+(indice<5?variantes[juego]:'')+'.webp'
+
+fichas.forEach(([nombre,,color],i)=>{
+ const boton=document.createElement('button')
+ boton.className='pieza'
+ boton.style.setProperty('--color',color)
+ boton.setAttribute('aria-keyshortcuts',String(i+1))
+ boton.innerHTML='<img alt="" src="Motor/'+numero(i)+(i<5?'-juego':'')+'.webp"><span><b>'+numero(i)+'</b>'+nombre+'</span>'
+ boton.onclick=()=>{
+   elegir(i)
+   buscar('.cabecera').scrollIntoView({block:'nearest'})
+ }
+ selector.append(boton)
+})
+function cargar(tipo){
+ const panel=buscar('#'+tipo),boton=panel.querySelector('button'),imagen=panel.querySelector('img')
+ const enlace=panel.querySelector('a'),espera=panel.querySelector('.espera')
+ const archivo=ruta(tipo)
+ if(imagen.getAttribute('src')===archivo&&!imagen.hidden)return
+ boton.disabled=imagen.hidden=enlace.hidden=true
+ espera.textContent='Cargando imagen…'
+ imagen.alt=fichas[indice][0]+' · '+(tipo==='concepto'?'Arte conceptual':indice===5?'Recogida de la tarjeta':subtitulos[juego])
+ enlace.href=archivo
+ enlace.setAttribute('aria-label','Abrir original en otra pestaña · '+imagen.alt)
+ imagen.onload=()=>{
+   boton.disabled=imagen.hidden=enlace.hidden=false
+   espera.textContent=''
+   enlace.querySelector('small').textContent=imagen.naturalWidth+' × '+imagen.naturalHeight
+ }
+ imagen.onerror=()=>{espera.textContent=tipo==='concepto'?'Concepto pendiente':'Captura pendiente'}
+ imagen.src=archivo
+}
+function elegir(n){
+ indice=(n+fichas.length)%fichas.length
+ const [nombre,genero,color]=fichas[indice]
+ buscar('h1').textContent=nombre
+ buscar('#genero').textContent=genero
+ buscar('#real').hidden=buscar('#estudio').hidden=indice===5
+ buscar('#real').textContent=hardware[indice]||''
+ buscar('#real').href=referencias[indice]||''
+ buscar('#estudio').href='Estudios/'+numero(indice)+'.webp'
+ buscar('#final').href=ruta('concepto')
+ buscar('#nota').textContent=modo==='motor'?indice===5?'La máquina entrega una tarjeta al ganar.':juego===4?'La ranura acepta una ficha lila con joystick. El oro se conserva.':juego===5?'Acercarse es gratis. Intro o Start confirma el pago.':juego===6?'La ficha sale del contador y gira hasta entrar de canto.':juego===7?'La onda parte de la ranura y recorre el cristal.':juego===2?'Completa el objetivo para encender la máquina y abrir la salida.':'Sala '+String(2+4*indice).padStart(3,'0')+'   ·   Acto I   /   '+['Pasadizo','Terminal','Torre','Azotea','Umbral'][indice]:'Los bocetos conservan sus títulos provisionales.'
+ buscar('#numero').textContent=numero(indice)
+ document.title=nombre+' · Recreativas de Aurelia'
+ document.documentElement.style.setProperty('--acento',color)
+ Array.from(selector.children).forEach((boton,i)=>boton.setAttribute('aria-pressed',i===indice))
+ buscar('main').classList.toggle('doble',modo==='comparar')
+ document.querySelectorAll('[data-modo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.modo===modo))
+ buscar('.fuente').hidden=indice===5
+ buscar('#premio').hidden=indice!==5
+ document.querySelectorAll('[data-juego]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.juego)===juego))
+ for(const tipo of vistas){
+   const panel=buscar('#'+tipo)
+   panel.hidden=modo!=='comparar'&&modo!==tipo
+   if(!panel.hidden)cargar(tipo)
+ }
+ if(dialogo.open)ampliar(ampliada)
+}
+function cambiar(m){
+ modo=m
+ if(dialogo.open&&m!=='comparar')ampliada=m
+ elegir(indice)
+}
+function alternar(valor){
+ if(indice===5)return
+ juego=valor
+ if(dialogo.open)ampliada='motor'
+ cambiar(modo==='concepto'?'motor':modo)
+}
+function escala(real,x=.5,y=.5){
+ foto.classList.toggle('real',real)
+ buscar('#escala').textContent=real?'Ajustar':'100 %'
+ buscar('#escala').setAttribute('aria-pressed',real)
+ visor.scrollTo(foto.offsetWidth*x-visor.clientWidth/2,foto.offsetHeight*y-visor.clientHeight/2)
+}
+function ampliar(tipo){
+ const imagen=buscar('#'+tipo+' img')
+ ampliada=tipo
+ buscar('#pie').textContent=imagen.alt
+ buscar('#original').href=ruta(tipo)
+ const copia=foto.querySelector('img')
+ copia.alt=imagen.alt
+ copia.src=ruta(tipo)
+ if(!dialogo.open)dialogo.showModal()
+ escala(false)
+}
+for(const tipo of vistas)buscar('#'+tipo+' .lamina').onclick=()=>ampliar(tipo)
+buscar('.cerrar').onclick=()=>dialogo.close()
+buscar('#escala').onclick=()=>escala(!foto.classList.contains('real'))
+foto.onclick=e=>{
+ const imagen=foto.querySelector('img'),r=imagen.getBoundingClientRect()
+ const k=Math.min(r.width/imagen.naturalWidth,r.height/imagen.naturalHeight)
+ const w=imagen.naturalWidth*k,h=imagen.naturalHeight*k
+ const x=e.detail ? .5+(e.clientX-r.left-r.width/2)/w : .5
+ const y=e.detail ? .5+(e.clientY-r.top-r.height/2)/h : .5
+ escala(!foto.classList.contains('real'),x,y)
+}
+document.querySelectorAll('[data-paso]').forEach(b=>b.onclick=()=>elegir(indice+Number(b.dataset.paso)))
+document.querySelectorAll('[data-modo]').forEach(b=>b.onclick=()=>cambiar(b.dataset.modo))
+document.querySelectorAll('[data-juego]').forEach(b=>b.onclick=()=>alternar(Number(b.dataset.juego)))
+document.addEventListener('keydown',e=>{
+ if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return
+ const tecla=e.key.toLowerCase()
+ if(tecla==='arrowleft'||tecla==='arrowright'){
+   if(dialogo.open&&foto.classList.contains('real'))return
+   elegir(indice+(tecla==='arrowleft'?-1:1))
+ }else if(/^[1-6]$/.test(tecla))elegir(Number(tecla)-1)
+ else if(tecla==='j')alternar(juego===1?0:1)
+ else if(tecla==='c'||tecla==='m')cambiar(tecla==='c'?'concepto':'motor')
+ else if(tecla==='v'){if(dialogo.open)dialogo.close();cambiar('comparar')}
+ else return
+ e.preventDefault()
+})
+const fichaInicial=location.hash.match(/^#0?([1-6])(?:-(comparar|motor|partida|mandos|moneda|ficha|saldo|vuelo|onda|apagada|concepto))?$/)
+if(fichaInicial){
+ indice=Number(fichaInicial[1])-1
+ juego=({partida:1,apagada:2,mandos:3,moneda:4,ficha:4,saldo:5,vuelo:6,onda:7})[fichaInicial[2]]||0
+ modo=fichaInicial[2]==='comparar'?'comparar':fichaInicial[2]==='concepto'?'concepto':'motor'
+}
+elegir(indice)
+</script>
+</body>
+</html>
