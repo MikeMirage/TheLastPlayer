@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0e10"><title>Extras · The Last Player</title>
+<link rel="icon" href="arte/emblem.svg">
+<link rel="preload" href="barlow.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:B;src:url(barlow.woff2);font-display:swap}*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#fff5df;--ember:#ff744e;--mint:#7eeee0;--line:#32383b}
+body{margin:0;background:#0b0e10;color:var(--paper);font:16px/1.5 system-ui,sans-serif}
+main,header,footer{width:min(90%,1280px);margin:auto}
+a{color:inherit;text-decoration:none}header,footer,nav,.bar,.caption,.row{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+header,footer{padding:1.35rem 0;border-bottom:1px solid var(--line)}
+.brand{font:26px/1 B,sans-serif;letter-spacing:.02em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.brand img{width:30px;height:36px}nav{gap:clamp(1rem,3vw,3rem)}
+nav a,footer a{font:19px B,sans-serif}nav a:hover,footer a:hover,.back{color:var(--mint)}
+h1,h2,h3,p{margin:0}h1,h2,h3,.btn{font-family:B,Impact,sans-serif;font-weight:normal;line-height:1;text-transform:uppercase}
+h1{font-size:clamp(66px,7vw,100px);letter-spacing:-.02em}h2{font-size:clamp(32px,3vw,48px)}h3{font-size:clamp(25px,2.2vw,35px)}
+.bar{margin:clamp(26px,4vw,52px) 0 22px;align-items:end}.bar p{font-size:14px;color:#b7bfc1;text-align:right}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.65vw,26px)}
+.hero,.tile{display:block;position:relative;isolation:isolate;overflow:hidden;background:#171d20}
+.hero{min-height:clamp(370px,34vw,500px);display:flex;align-items:end;padding:clamp(22px,4.4vw,68px);margin-bottom:24px}
+.hero img,.tile img{width:100%;display:block;object-fit:cover;transition:transform .45s}
+.hero img{position:absolute;right:0;top:0;z-index:-2;height:100%;width:80%;object-position:50% 55%}
+.hero:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#111618 20%,#111618de 33%,#1116180f 83%),linear-gradient(0deg,#090d1080,transparent 55%)}
+.hero h2{font-size:clamp(48px,5.6vw,82px);max-width:10em;margin:.15em 0 .18em}
+.hero p{max-width:34ch;color:#dfded6;margin-bottom:1.6rem}
+.btn{display:inline-block;background:var(--ember);color:#110e0d;padding:13px 23px;font-size:22px}
+small{font:bold 12px/1.3 monospace;letter-spacing:.11em;color:var(--mint);text-transform:uppercase}
+.tile img{aspect-ratio:1.95}.caption{position:relative;background:#171d20;padding:16px 20px 20px}
+.caption:after{content:'↗';font:24px system-ui;color:var(--ember)}.caption h3{margin-top:5px}
+a:focus-visible,select:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+@media(hover:hover){a:is(.tile,.hero):hover img{transform:scale(1.038)}.tile:hover h3{color:var(--mint)}.hero:hover .btn{background:var(--paper)}}
+section{margin-top:48px;border-top:1px solid var(--line);scroll-margin-top:20px}
+.row{margin:24px 0}.row:before{content:'';display:block;width:5px;align-self:stretch;background:var(--ember);transform:skew(-9deg)}
+.row h2{margin-right:auto}.row span{font-size:14px;color:#b7bfc1}
+.av{display:grid;grid-template-columns:1.65fr 1fr;gap:24px}
+video{width:100%;aspect-ratio:16/9;display:block;background:#000}audio{width:100%;height:42px}
+select{font:18px B,sans-serif;color:var(--paper);background:#1b2226;border:1px solid #394348;width:100%;padding:11px 14px;border-radius:0}
+.sound{background:#14191d;padding:clamp(18px,2.4vw,36px);display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-width:0}
+.sound img{width:min(38%,180px)}.sound h3{margin-top:10px}.sound .row{margin:0;justify-content:start}.sound .row:before{display:none}
+footer{border:0;border-top:1px solid var(--line);margin-top:50px;padding:30px 0 50px;flex-wrap:wrap}
+@media(max-width:840px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.av{grid-template-columns:1fr}.sound img{width:94px}.hero img{width:100%}.hero:before{background:linear-gradient(90deg,#101517ed,transparent 100%),linear-gradient(0deg,#101517cc,transparent)}}
+@media(max-width:600px){nav a:not(.back){display:none}.brand{font-size:21px}.brand img{width:23px}nav a{font-size:17px}
+.bar{align-items:start;flex-direction:column;gap:5px}.bar p{text-align:left}.grid{grid-template-columns:1fr}.row{flex-wrap:wrap;gap:10px}
+.hero{min-height:405px}.hero:before{background:linear-gradient(0deg,#090c10 3%,#0c1014e8 42%,#0c101420 95%)}
+.hero img{height:75%;object-position:54% 40%}.hero h2{font-size:42px}.hero p{font-size:15px}.caption{padding:10px 15px 15px}section{margin-top:32px}}
+@media(prefers-reduced-motion:reduce){.hero img,.tile img{transition:none}}
+</style></head>
+<body><header><a href="../" class="brand"><img src="arte/emblem.svg" alt="">The Last Player</a>
+<nav><a href="#galeria">Galería</a><a href="#sonido">Vídeo y audio</a><a class="back" href="../">Jugar campaña ↗</a></nav></header>
+<main><div class="bar"><h1>Extras</h1><p>Los juegos y las pruebas 3D se disfrutan en PC con teclado y ratón.</p></div>
+<a class="hero" href="horda/"><img src="img/horda.webp" alt="" fetchpriority="high"><div>
+<small>París &nbsp; / &nbsp; Supervivencia</small><h2>La última terraza</h2>
+<p>Dispara al taxi para activar la alarma y sube al café antes de que los 360 caminantes te corten el paso.</p>
+<span class="btn">Jugar a la horda &nbsp; ↗</span></div></a>
+<div class="grid">
+<a class="tile" href="arcade/"><img src="img/arcade.webp" alt=""><div class="caption"><div><small>50 juegos</small><h3>Salón arcade</h3></div></div></a>
+<a class="tile" href="clima/"><img src="img/clima.webp" alt=""><div class="caption"><div><small>8 recorridos</small><h3>Clima y navegación</h3></div></div></a>
+<a class="tile" href="geometria/"><img src="img/geometria.webp" alt=""><div class="caption"><div><small>Laboratorio 3D</small><h3>Raíces de pino</h3></div></div></a>
+</div>
+<section id="galeria"><div class="row"><h2>Galería</h2><span>Incluye el final de la campaña</span></div>
+<div class="grid">
+<a class="tile" href="arte/"><img loading="lazy" src="arte/art/m10.webp" alt=""><div class="caption"><div><small>Ilustraciones</small><h3>Archivo de arte</h3></div></div></a>
+<a class="tile" href="atlas/"><img loading="lazy" src="img/atlas.webp" alt=""><div class="caption"><div><small>26 panorámicas</small><h3>Atlas de mundos</h3></div></div></a>
+<a class="tile" href="arsenal/"><img loading="lazy" src="img/arsenal.webp" alt=""><div class="caption"><div><small>12 armas en 3D</small><h3>El arsenal</h3></div></div></a>
+<a class="tile" href="bestiario/"><img loading="lazy" src="img/bestiario.webp" alt=""><div class="caption"><div><small>44 láminas</small><h3>Bestiario</h3></div></div></a>
+<a class="tile" href="jefes/"><img loading="lazy" src="img/jefes.webp" alt=""><div class="caption"><div><small>12 encuentros</small><h3>Los jefes</h3></div></div></a>
+<a class="tile" href="fichas/"><img loading="lazy" src="img/fichas.webp" alt=""><div class="caption"><div><small>Vistas de personaje</small><h3>Fichas de los jefes</h3></div></div></a>
+<a class="tile" href="paris/"><img loading="lazy" src="img/paris.webp" alt=""><div class="caption"><div><small>El recorrido</small><h3>París en llamas</h3></div></div></a>
+<a class="tile" href="nacar/"><img loading="lazy" src="img/nacar.webp" alt=""><div class="caption"><div><small>Comparativas</small><h3>Nácar y los mundos perdidos</h3></div></div></a>
+<a class="tile" href="combate/"><img loading="lazy" src="img/combate.webp" alt=""><div class="caption"><div><small>Voces de París</small><h3>Arte de combate</h3></div></div></a>
+<a class="tile" href="duelos/"><img loading="lazy" src="img/duelos.webp" alt=""><div class="caption"><div><small>9 duelos</small><h3>El multiverso</h3></div></div></a>
+<a class="tile" href="arte/overpaints/"><img loading="lazy" src="arte/overpaints/Uno.webp" alt=""><div class="caption"><div><small>Evolución visual</small><h3>Archivo de Aurelia</h3></div></div></a>
+<a class="tile" href="../LEER.html"><img loading="lazy" src="img/guion.webp" alt=""><div class="caption"><div><small>Diálogos y voces</small><h3>Guion de campaña</h3></div></div></a>
+<a class="tile" href="portada-a.jpg"><img loading="lazy" src="portada-a.jpg" alt=""><div class="caption"><div><small>Cartel A</small><h3>El reparto</h3></div></div></a>
+<a class="tile" href="portada-b.jpg"><img loading="lazy" src="portada-b.jpg" alt=""><div class="caption"><div><small>Cartel B</small><h3>Multiverso</h3></div></div></a>
+<a class="tile" href="arte/overpaints/Props/"><img loading="lazy" src="arte/overpaints/Corredor.webp" alt=""><div class="caption"><div><small>Objetos en 3D</small><h3>Salón de Leo</h3></div></div></a>
+</div></section>
+<section id="sonido"><div class="row"><h2>Vídeo y audio</h2></div><div class="av">
+<div><video controls playsinline preload="none" poster="img/trailer.webp" src="video/trailer.mp4" id="film"></video>
+<select id="reel" aria-label="Elegir vídeo">
+<option value="video/trailer.mp4">Tráiler de The Last Player</option>
+<option value="video/despertar.mp4">El despertar</option><option value="video/paris.mp4">París con MIKA</option>
+<option value="video/mika.mp4">MIKA juega</option><option value="video/duelos.mp4">Los doce jefes</option>
+<option value="video/fusiones.mp4">Fusiones y La Ceca</option><option value="video/fila.mp4">La Fila Rota</option>
+<option value="video/apariciones.mp4">Apariciones</option><option value="video/salida.mp4">Salida de nivel</option></select></div>
+<div class="sound"><div class="row"><img loading="lazy" src="img/musica.webp" alt="Portada de la banda sonora">
+<div><small>Archivo sonoro</small><h3>Música y efectos</h3></div></div>
+<select id="tracks" aria-label="Elegir pista"><optgroup label="Banda sonora"><option value="../assets/f56a31bff12844cf557f.mp3">01 · Subsonic Descent</option><option value="../assets/b375457d6643140780fe.mp3">02 · Neon Ascent</option><option value="../assets/f574154079468e01c0a4.mp3">03 · Subterranean Rave</option><option value="../assets/4da686bb331bfd153449.mp3">04 · Undertow</option><option value="../assets/f96f73ddca5f70f9035b.mp3">05 · Dios Mio</option><option value="../assets/1b9dc400f809e260f485.mp3">06 · Sustained Pressure</option><option value="../assets/5225ae29ed3c31e80abd.mp3">07 · Abyssal Ascension</option><option value="../assets/eba0296aa52dcc34b8a8.mp3">08 · Nocturnal Crescendo</option><option value="../assets/2b9f4c7dd7d125e3d26c.mp3">09 · Subliminal Decay</option><option value="../assets/3ae102c8933f3aea2692.mp3">10 · Aftershock</option><option value="../assets/ef2c0eeb03ba98a5adf6.mp3">11 · Midnight Pulse</option><option value="../assets/85d7a6b9d5c48e2debbb.mp3">12 · Black Gravity</option><option value="../assets/a98db554fca0c9456728.mp3">13 · Nocturnal Ascension</option><option value="../assets/a7cebd251c5ddcf62d08.mp3">14 · Nocturnal Crescendo (1)</option><option value="../assets/1d1bab37b828630175b2.mp3">15 · Ritual of the Final Witch</option><option value="../assets/3f7d0f072943c36af833.mp3">16 · Ascension of the Frozen Heart</option><option value="../assets/0e821fe64bf485180f3f.mp3">17 · The Black Initiation</option><option value="../assets/d9f9545fb8e0946f0af4.mp3">18 · Ascension Diabolica</option><option value="../assets/3813f2194e634997fa93.mp3">19 · Purgatory Rave</option><option value="../assets/db66f9e91262cbf187fd.mp3">20 · Ascension Diabolica - Infernal Ascent</option><option value="../assets/7ab33cd5431730428c25.mp3">21 · Abyssal Flare</option><option value="../assets/6c7650a11b231c17f58f.mp3">22 · Dios Mio - Long Ritual</option><option value="../assets/401d695e3962c95b1873.mp3">23 · Interdimensional Player</option></optgroup>
+<optgroup label="Diseño sonoro"><option value="audio/01.wav">Fundicion</option><option value="audio/02.wav">Coro del Abismo</option><option value="audio/03.wav">Corte humedo</option><option value="audio/04.wav">Chorreo viscoso</option><option value="audio/05.wav">Desgarro</option><option value="audio/06.wav">Gasoil</option><option value="audio/07.wav">Derrape</option><option value="audio/08.wav">Hierro</option><option value="audio/09.wav">Trituradora</option><option value="audio/10.wav">Voz</option><option value="audio/11.wav">Bestiario</option><option value="audio/12.wav">Gritos</option><option value="audio/13.wav">Recargas</option></optgroup></select><audio controls preload="none" id="audio"></audio></div>
+</div></section></main>
+<footer><a class="back" href="../">← Volver a la campaña</a><a href="https://github.com/MikeMirage/TheLastPlayer/releases/latest/download/TheLastPlayer-PC.zip">Descargar para PC ↓</a><a href="#">Subir ↑</a></footer>
+<script>
+const film=document.getElementById('film'),audio=document.getElementById('audio')
+function playlist(id,media,other){
+ const list=document.getElementById(id)
+ media.src=list.value
+ list.onchange=()=>{media.removeAttribute('poster');media.src=list.value;media.play().catch(()=>{})}
+ media.onplay=()=>other.pause()
+}
+playlist('reel',film,audio)
+playlist('tracks',audio,film)
+</script></body></html>
